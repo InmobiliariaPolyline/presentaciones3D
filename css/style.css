@@ -1060,6 +1060,22 @@ a {
   filter: grayscale(0.6) brightness(0.7);
 }
 
+.sheet-card .thumb-pending {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.sheet-card .thumb-pending i {
+  font-size: 1.4rem;
+}
+
 .sheet-card:hover .thumb img {
   transform: scale(1.04);
   filter: grayscale(0.3) brightness(0.8);

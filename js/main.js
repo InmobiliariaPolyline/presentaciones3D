@@ -3,17 +3,21 @@ function renderSheetIndex(containerId, proyectos, prefix) {
   if (!container) return;
 
   container.innerHTML = proyectos.map((p, index) => {
+    const portada = p.imagenes?.[0];
     const hasVisores = p.visores3D && p.visores3D.length > 0;
 
     return `
       <article class="sheet-card">
         <div class="thumb">
           <span class="code-badge">${p.codigo}</span>
-          <img 
-            src="${p.imagenes[0]}" 
-            alt="Vista previa de ${p.nombre}"
-            loading="lazy"
-          />
+          ${portada ? `
+            <img src="${portada}" alt="Vista previa de ${p.nombre}" loading="lazy" />
+          ` : `
+            <div class="thumb-pending">
+              <i class="fas fa-images" aria-hidden="true"></i>
+              <span>Imágenes pendientes</span>
+            </div>
+          `}
         </div>
 
         <div class="body">
@@ -38,12 +42,14 @@ function renderSheetIndex(containerId, proyectos, prefix) {
           <div class="actions">
 
             <!-- Botón Ver imágenes -->
-            <button
-              class="btn btn-ghost"
-              type="button"
-              onclick="openLightbox('${prefix}', ${index})">
-              <i class="fas fa-images"></i> Ver imágenes
-            </button>
+            ${portada ? `
+              <button
+                class="btn btn-ghost"
+                type="button"
+                onclick="openLightbox('${prefix}', ${index})">
+                <i class="fas fa-images"></i> Ver imágenes
+              </button>
+            ` : ""}
 
             <!-- Dropdown de modelo 3D -->
             ${hasVisores ? `
@@ -59,7 +65,7 @@ function renderSheetIndex(containerId, proyectos, prefix) {
                 <div class="viewer-menu">
                   ${p.visores3D.map(viewer => `
                     <a 
-                      href="${viewer.url}" 
+                      href="${viewer.url.replaceAll("&", "&amp;")}"
                       target="_blank" 
                       rel="noopener noreferrer"
                       class="viewer-link"
@@ -77,9 +83,15 @@ function renderSheetIndex(containerId, proyectos, prefix) {
                 disabled
                 style="opacity:0.4; cursor:not-allowed;"
               >
-                <i class="fas fa-cube"></i> Sin modelo 3D
+                <i class="fas fa-cube"></i> Enlace 3D pendiente
               </button>
             `}
+
+            ${(p.videos ?? []).map(video => `
+              <a class="btn btn-ghost" href="${video.url}" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-youtube" aria-hidden="true"></i> ${video.nombre}
+              </a>
+            `).join("")}
 
           </div>
         </div>

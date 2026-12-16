@@ -247,5 +247,29 @@ const proyectosEstructuras = [
         url: "https://autode.sk/3SDYHLz"
       }
     ]
+  },
+  {
+    codigo: "B-05",
+    nombre: "Proyecto Jesús María",
+    ubicacion: "Jesús María, Lima",
+    software: "Revit",
+    descripcion: "Presentación del proyecto estructural con un video del área de zapatas.",
+    imagenes: [
+      "assets/jesus-maria/portada.jpg",
+      "assets/jesus-maria/perspectiva.jpg",
+      "assets/jesus-maria/entramado.jpg"
+    ],
+    visores3D: [
+      {
+        nombre: "Modelo estructural en Autodesk Viewer",
+        url: "https://viewer.autodesk.com/id/dXJuOmFkc2sub2JqZWN0czpvcy5vYmplY3Q6YTM2MHZpZXdlci1wcm90ZWN0ZWQvdDE3ODcxNjEyNTVfYWEwYWY0NjEtNDgyYi00MjhiLTliZjktODUyNmJlMDUxMTEyLnJ2dA?model=owned&sheetId=YjIxY2JiNDctZWI2My00MDhjLTY0OGQtZWVlNjJmMDBlZDk0"
+      }
+    ],
+    videos: [
+      {
+        nombre: "Video de zapatas en YouTube",
+        url: "https://youtu.be/c2q0P5bPfJ8?si=CAZNHdhWTfKgFp77"
+      }
+    ]
   }
 ];
